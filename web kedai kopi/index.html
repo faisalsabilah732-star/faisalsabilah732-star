@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faisal Lestoran - Cita Rasa Autentik</title>
+    <style>
+        /* --- CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Navigasi di sebelah kiri */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #e67e22;
+        }
+
+        /* Logo di sebelah kanan */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e67e22;
+            letter-spacing: 1px;
+        }
+
+        /* Konten Utama */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        section {
+            padding: 80px 5%;
+            min-height: 400px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #e67e22;
+        }
+
+
+/* home */
+
+/* --- UPDATE SECTION HOME --- */
+#home {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    background: none; /* Hapus background lama */
+}
+
+/* Container Background Slider Home */
+.home-bg-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.home-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out; /* Transisi halus saat ganti */
+}
+
+.home-slide.active {
+    opacity: 1;
+}
+
+/* Overlay Gelap agar tulisan tetap terbaca */
+.home-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+#home h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+
+
+
+        /* tentang */
+
+/* Update agar tinggi dan lebar sama dengan Home */
+#tentang {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    min-height: 100vh; /* Sama dengan Home, memenuhi layar */
+    width: 100%;       /* Lebar penuh */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Konten mulai dari atas */
+    padding-top: 100px; /* Jarak agar tidak tertutup navbar */
+    padding-bottom: 50px;
+    box-sizing: border-box;
+}
+
+.section-title {
+    margin-top: 10px; /* Jarak 10px dari menu sesuai permintaan sebelumnya */
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #e67e22;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.about-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px; /* Lebar maksimal konten */
+    width: 90%;        /* Lebar responsif */
+    background: rgba(255, 255, 255, 0.7);
+    padding: 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+
+/* galeri */
+
+/* Styling Section Galeri */
+#galeri {
+    background-color: #ffffff;
+    min-height: 100vh; /* Tinggi sama dengan Home */
+    width: 100%;
+    padding: 100px 5% 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom per baris */
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 250px; /* Tinggi kotak foto */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar foto tidak gepeng */
+    transition: transform 0.5s ease;
+}
+
+/* Efek Hover: Munculkan Penjelasan */
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(230, 126, 34, 0.9); /* Warna Oranye khas Faisal Lestoran */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay h4 {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.gallery-overlay p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Mengatur baris terakhir (hanya 2 foto) agar di tengah */
+.gallery-grid .gallery-item:nth-last-child(-n+2):nth-child(3n+1) {
+    grid-column: 1 / 2; /* Mulai kolom 1 */
+    margin-left: 50%; /* Menggeser untuk efek tengah manual di grid 3 kolom */
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom di HP */
+    }
+    #galeri {
+        height: auto; /* Di HP tinggi otomatis agar tidak kepotong */
+    }
+}
+
+
+
+
+
+/* rating */
+/* --- KHUSUS SECTION RATING --- */
+#rating {
+    position: relative;
+    min-height: 100vh; /* Tinggi sama dengan Home */
+    width: 100%;
+    padding: 100px 5% 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Container untuk Foto Background */
+.rating-bg-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out; /* Efek memudar halus */
+}
+
+.bg-slide.active {
+    opacity: 1; /* Munculkan foto aktif */
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Gelap transparan agar teks ulasan jelas */
+    z-index: 0;
+}
+
+#rating .section-title {
+    color: #ffffff; /* Judul putih agar kontras */
+    z-index: 1;
+}
+
+/* Slider Ulasan */
+.slider-container {
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 30px;
+    z-index: 1;
+}
+
+.rating-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    gap: 20px;
+}
+
+.rating-card {
+    min-width: calc(33.333% - 14px); /* Tampil 3 dalam 1 baris */
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-left: 5px solid #e67e22;
+    box-sizing: border-box;
+}
+
+/* Tombol Geser */
+.nav-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    z-index: 1;
+}
+
+.nav-btn {
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-btn:hover { background: #d35400; }
+
+
+
+
+/* lokasi */
+
+/* --- KHUSUS SECTION LOKASI --- */
+#lokasi {
+    min-height: 100vh;
+    width: 100%;
+    padding: 100px 5% 50px;
+    background-color: #1a1a1a; /* Warna gelap sesuai referensi */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#lokasi .section-title {
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+.lokasi-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Kolom Kiri: Map */
+.map-box {
+    flex: 1;
+    min-width: 300px;
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 15px;
+}
+
+/* Kolom Kanan: Info */
+.info-box {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: #2a2a2a;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    border-color: #e67e22;
+}
+
+.info-card h3 {
+    color: #e67e22;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.jam-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+}
+
+.jam-row:last-child {
+    border-bottom: none;
+}
+
+.status-closed {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .lokasi-container {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .rating-card { min-width: 100%; } /* Tampil 1 di HP */
+}
+
+/* Responsif HP (Tampilkan 1 saja agar tidak sempit) */
+@media (max-width: 768px) {
+    .rating-card {
+        min-width: 100%;
+    }
+}
+
+        /* Responsif untuk Mobile */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column-reverse;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 10px;
+                font-size: 0.9rem;
+            }
+        } 
+    </style>
+
+    
+
+    <!-- html -->
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#rating">Rating</a></li>
+                <li><a href="#lokasi">Lokasi</a></li>
+            </ul>
+        </nav>
+        <div class="logo">FAISALLESTORAN</div>
+    </header>
+
+    <section id="home">
+    <div class="home-bg-slider">
+        <div class="home-slide active" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1500');"></div>
+        <div class="home-slide" style="background-image: url('restaurant-mural-wallpaper_52683-47493.avif');"></div>
+        <div class="home-slide" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1500');"></div>
+        <div class="home-slide" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1500');"></div>
+        <div class="home-overlay"></div>
+    </div>
+
+    <h1>Faisal Lestoran</h1>
+    <p>Cita Rasa Autentik Dalam Setiap Hidangan</p>
+</section>
+
+    <!-- tentang -->
+
+    <section id="tentang">
+    <h2 class="section-title">Tentang Kami</h2>
+
+    <div class="about-container">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" alt="Suasana Restoran" style="width: 100%; border-radius: 15px; box-shadow: 10px 10px 0px #e67e22;">
+        </div>
+
+        <div class="about-text">
+            <p>
+                Berawal dari hobi memasak di dapur rumah, <strong>Faisal Lestoran</strong> kini hadir sebagai destinasi kuliner favorit yang menggabungkan resep warisan keluarga dengan sentuhan modern. Kami percaya bahwa makanan bukan sekadar pengisi perut, melainkan cara untuk menciptakan momen berharga bersama orang tercinta.
+            </p>
+            <p>
+                Setiap bumbu yang kami racik dipilih dengan ketelitian tinggi untuk memastikan setiap suapan memberikan ledakan rasa yang autentik dan memanjakan lidah Anda.
+            </p>
+
+            <div class="about-features" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                <div class="feature-item" style="color: #e67e22; font-weight: bold;">✔ Bahan 100% Segar</div>
+                <div class="feature-item" style="color: #e67e22; font-weight: bold;">✔ Resep Rahasia</div>
+                <div class="feature-item" style="color: #e67e22; font-weight: bold;">✔ Tempat Nyaman</div>
+                <div class="feature-item" style="color: #e67e22; font-weight: bold;">✔ Pelayanan Ramah</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- galeri -->
+
+    <section id="galeri">
+    <h2 class="section-title">Galeri Kuliner</h2>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Makanan">
+            <div class="gallery-overlay">
+                <h4>Salad Segar Faisal</h4>
+                <p>Kombinasi sayuran organik dengan dressing khas buatan rumah.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="honey-panc-1597224212.jpg" alt="Makanan">
+            <div class="gallery-overlay">
+                <h4>Pancake Madu</h4>
+                <p>Pancake lembut dengan siraman madu asli dan buah beri.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="Makanan">
+            <div class="gallery-overlay">
+                <h4>Pizza Italia</h4>
+                <p>Pizza tipis kering dengan topping keju mozzarella melimpah.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" alt="Makanan">
+            <div class="gallery-overlay">
+                <h4>Ayam Bakar Madu</h4>
+                <p>Ayam pilihan yang dibakar dengan bumbu madu meresap.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=80" alt="Makanan">
+            <div class="gallery-overlay">
+                <h4>Cake Berry</h4>
+                <p>Pencuci mulut manis dengan sensasi buah strawberry segar.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images.jpg" alt="Minuman">
+            <div class="gallery-overlay">
+                <h4>Kopi Latte</h4>
+                <p>Perpaduan espresso premium dan susu lembut.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" alt="Minuman">
+            <div class="gallery-overlay">
+                <h4>Jus Jeruk Murni</h4>
+                <p>Diperas langsung dari jeruk pilihan tanpa pemanis buatan.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=500&q=80" alt="Minuman">
+            <div class="gallery-overlay">
+                <h4>Mojito Mint</h4>
+                <p>Minuman soda dingin dengan daun mint yang menyegarkan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<section id="rating">
+    <div class="rating-bg-slider">
+        <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1500');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1550966841-391ad29a01d3?w=1500');"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <h2 class="section-title">Ulasan Pelanggan</h2>
+
+    <div class="slider-container">
+        <div class="rating-wrapper" id="ratingWrapper">
+            <div class="rating-card"><b>Andi Wijaya</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Wah makanannya enak-enak banget!"</i></p></div>
+            <div class="rating-card"><b>Siti Aminah</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Tempatnya nyaman buat keluarga."</i></p></div>
+            <div class="rating-card"><b>Budi S.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Pelayanan super cepat dan ramah."</i></p></div>
+            <div class="rating-card"><b>Dewi L.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Jus jeruknya seger, kerasa aslinya."</i></p></div>
+            <div class="rating-card"><b>Rian H.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Pizza-nya juara, keju melimpah!"</i></p></div>
+            <div class="rating-card"><b>Maya P.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Restoran terbersih yang pernah saya kunjungi."</i></p></div>
+            <div class="rating-card"><b>Eko Prasetyo</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Kopinya mantap buat nongkrong sore."</i></p></div>
+            <div class="rating-card"><b>Nina K.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Dessert-nya lembut banget di mulut."</i></p></div>
+            <div class="rating-card"><b>Fajar R.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Rekomendasi banget buat pecinta kuliner."</i></p></div>
+            <div class="rating-card"><b>Linda W.</b><br><span style="color:#f1c40f">⭐⭐⭐⭐⭐</span><p><i>"Cita rasa autentik yang bikin nagih!"</i></p></div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()">← Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+</section>
+
+
+
+<!-- lokasi -->
+
+
+<section id="lokasi">
+    <h2 class="section-title">Lokasi Faisal Lestoran</h2>
+
+    <div class="lokasi-container">
+        
+       <div class="map-box">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.4567!2d106.6912!3d-6.5543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c4c7!2sCiampea!5e0!3m2!1sid!2sid!4v123456789" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Ciampea+Bogor" 
+       target="_blank" 
+       style="display: block; text-align: center; text-decoration: none; margin-top: 15px; background: #e67e22; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.3s;">
+        📍 Dapatkan Petunjuk Arah
+    </a>
+</div>
+
+        <div class="info-box">
+            
+            <div class="info-card">
+                <h3>📍 Alamat Kami</h3>
+                <p>Jl. Raya Ciampea No. 123, Kabupaten Bogor, <br>Daerah Khusus Jawa Barat, Indonesia.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🕒 Jam Operasional</h3>
+                <div class="jam-row">
+                    <span>Senin - Jumat</span>
+                    <span>10:00 - 22:00</span>
+                </div>
+                <div class="jam-row">
+                    <span>Sabtu</span>
+                    <span>10:00 - 23:00</span>
+                </div>
+                <div class="jam-row">
+                    <span>Minggu</span>
+                    <span class="status-closed">Tutup</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+    
+
+    
+
+
+
+
+    <script>
+        // Smooth Scrolling untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        console.log("Web Faisal Lestoran siap digunakan!");
+
+
+
+        // home
+
+        // --- LOGIKA SLIDER HOME (Setiap 2 Detik) ---
+let homeIdx = 0;
+const homeSlides = document.querySelectorAll('.home-slide');
+
+function autoChangeHomeBg() {
+    homeSlides[homeIdx].classList.remove('active');
+    homeIdx = (homeIdx + 1) % homeSlides.length;
+    homeSlides[homeIdx].classList.add('active');
+}
+
+// Jalankan setiap 2000ms (2 detik)
+setInterval(autoChangeHomeBg, 2000);
+
+
+
+        // rating
+
+        // --- LOGIKA SLIDER RATING ---
+let currentRatingIndex = 0;
+const ratingWrapper = document.getElementById('ratingWrapper');
+
+function updateRatingSlider() {
+    const cardWidth = document.querySelector('.rating-card').offsetWidth + 20; // Lebar + Gap
+    ratingWrapper.style.transform = `translateX(${-currentRatingIndex * cardWidth}px)`;
+}
+
+function nextSlide() {
+    // Geser sampai sisa ulasan terakhir (10 ulasan - 3 tampil = 7 langkah geser)
+    if (currentRatingIndex < 7) { 
+        currentRatingIndex++; 
+    } else { 
+        currentRatingIndex = 0; 
+    }
+    updateRatingSlider();
+}
+
+function prevSlide() {
+    if (currentRatingIndex > 0) { 
+        currentRatingIndex--; 
+    } else { 
+        currentRatingIndex = 7; 
+    }
+    updateRatingSlider();
+}
+
+// --- LOGIKA BACKGROUND AUTO (4 DETIK) ---
+let bgIndex = 0;
+const bgSlides = document.querySelectorAll('.bg-slide');
+
+function autoChangeBg() {
+    bgSlides[bgIndex].classList.remove('active');
+    bgIndex = (bgIndex + 1) % bgSlides.length;
+    bgSlides[bgIndex].classList.add('active');
+}
+
+// Jalankan ganti background setiap 4 detik
+setInterval(autoChangeBg, 4000);
+
+// Update slider jika ukuran layar berubah
+window.addEventListener('resize', updateRatingSlider);
+
+
+
+
+
+
+
+        
+    </script>
+</body>
+</html>
